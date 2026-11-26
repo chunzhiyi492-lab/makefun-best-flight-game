@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLOUDBREAK — Sky Courier</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="compass-wrap">
+      <canvas id="compass-strip" width="360" height="30"></canvas>
+      <div class="inst-label">HEADING</div>
+    </div>
+    <div class="instrument">
+      <div class="big-read"><span id="alt-value">00000</span><span class="unit">FT</span></div>
+      <div class="inst-label">ALTITUDE</div>
+    </div>
+    <div class="instrument">
+      <div class="big-read"><span id="speed-value">000</span><span class="unit">KT</span></div>
+      <div class="inst-label">AIRSPEED</div>
+    </div>
+    <div class="instrument">
+      <div class="big-read"><span id="hdg-value">000</span><span class="unit">°</span></div>
+      <div class="inst-label">HEADING</div>
+    </div>
+  </div>
+
+  <div class="hud-left">
+    <div class="panel attitude-panel">
+      <canvas id="attitude" width="120" height="120"></canvas>
+      <div class="inst-label">ATTITUDE</div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">MISSION</div>
+      <div id="objective" class="objective-text">—</div>
+      <div class="stat-row"><span>RINGS</span><strong id="rings-value">0/0</strong></div>
+      <div class="stat-row"><span>SCORE</span><strong id="score-value">0</strong></div>
+      <div class="stat-row"><span>TIME LEFT</span><strong id="time-value">0:00</strong></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">FUEL <span id="fuel-value" class="fuel-num">100%</span></div>
+      <div class="bar"><div id="fuel-fill" class="bar-fill fuel"></div></div>
+      <div class="panel-title">THROTTLE</div>
+      <div class="bar"><div id="thr-fill" class="bar-fill throttle"></div></div>
+    </div>
+  </div>
+
+  <div id="warning" class="warning"></div>
+  <div id="toast" class="toast"></div>
+
+  <div class="hud-bottom">
+    <span>↑↓ pitch · ←→ turn · mouse steers · wheel / Shift throttle · P pause · R restart · M sound</span>
+    <button id="mute-btn" type="button">Sound: On</button>
+  </div>
+</div>
+
+<div id="screen-menu" class="screen">
+  <div class="menu-inner">
+    <div class="eyebrow">A SKY COURIER SORTIE</div>
+    <h1>CLOUDBREAK</h1>
+    <p class="subtitle">Fly the valley. Thread the rings. Bring her home.</p>
+    <div id="mission-cards" class="mission-cards"></div>
+    <div class="controls">
+      <div><strong>↑ / W</strong> climb &nbsp; <strong>↓ / S</strong> descend</div>
+      <div><strong>← → / A D</strong> bank &amp; turn &nbsp; <strong>mouse</strong> steers</div>
+      <div><strong>Shift / wheel</strong> throttle &nbsp; <strong>P</strong> pause &nbsp; <strong>R</strong> restart</div>
+    </div>
+    <p class="fineprint">A complete original flight game. Static files only — no network, no account, no download. Best played in desktop Chrome.</p>
+  </div>
+</div>
+
+<div id="screen-pause" class="screen hidden">
+  <div class="menu-inner">
+    <h1>Paused</h1>
+    <p class="subtitle">The valley waits.</p>
+    <div class="menu-buttons">
+      <button id="resume-btn" type="button" class="primary-btn">Resume flight</button>
+      <button id="pause-menu-btn" type="button" class="ghost-btn">Back to menu</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-end" class="screen hidden">
+  <div class="menu-inner">
+    <h1 id="end-title">Sortie Over</h1>
+    <p id="end-reason" class="subtitle"></p>
+    <div class="end-score">SCORE <span id="end-score">0</span></div>
+    <p id="end-stats" class="fineprint"></p>
+    <div class="menu-buttons">
+      <button id="fly-again-btn" type="button" class="primary-btn">Fly again (R)</button>
+      <button id="menu-btn" type="button" class="ghost-btn">Back to menu</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
